@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36249358/README.md)
 # Ash Design
 
 **Estudiante:** Ashly Cristal Espinal Valdez  
