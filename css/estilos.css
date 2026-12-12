@@ -1,0 +1,702 @@
+
+
+/*Paleta de 4 colores y 2 fuentes. */
+:root {
+ --cafe: #6B4332;      /* textos, bordes y pie de página */
+  --amarillo: #FFF2B8;  /* hoja de Sobre mí, borde del encabezado */
+  --rosa: #FFB8CF;      /* títulos, tarjetas de proyectos, hover */
+  --morado: #E4C6FF;    /* tercera tarjeta y página activa */
+  --titulos: "Lilita One", Impact, sans-serif;
+  --texto: "Nunito", Arial, sans-serif;
+}
+
+/* la base de la pagina. fondo, titulos, colores y cosas del header*/
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--texto);
+  font-size: 17.6px;
+  line-height: 1.6;
+  color: var(--cafe);
+  background: #FFFFFF;
+}
+/*para que las imagen esten en bloques y no se vulevan locas*/
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+/*margenes de lo p*/
+p {
+  margin-bottom: 12px;
+}
+/*colorcito de los enlaces*/
+a {
+  color: var(--cafe);
+}
+/*las fuentes*/
+h1,
+h2,
+h3 {
+  font-family: var(--titulos);
+  font-weight: normal;
+  line-height: 1.1;
+}
+/*mergenes de los h1 y el fontsize del soy ash*/
+h1 {
+  font-size: 80px;
+  margin-bottom: 8px;
+}
+
+/* esto es la barra que divide el encabezado del la pagina */
+#encabezado {
+  position: sticky;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: #FFFFFF;
+  border-bottom: 3px solid var(--amarillo);
+}
+/* imagen del logo a la izquierda */
+.logo img {
+  width: 56px;
+  height: 56px;
+}
+/* texto al lado del logo*/
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--titulos);
+  font-size: 30px;
+  text-decoration: none;
+}
+
+/* es la liste de la derecha superior */
+.menu-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  list-style: none;
+}
+/* la decoracion de los botones de la derecha */
+.menu-navegacion a {
+  padding-bottom: 1px;
+  font-weight: 600;
+  text-decoration: solid;
+  border-bottom: 3px solid transparent;
+}
+/* esto es cuando pase el mause se ponga del color indicado*/
+.menu-navegacion a:hover  {
+  color: var(--rosa);
+  border-bottom-color: var(--rosa);
+  
+}
+
+/* eso es la decoracion de los enlaces. para las lineas de abajo */
+main a {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 500;
+  text-decoration: solid;
+  border-bottom: 2px solid var(--rosa);
+}
+/* pa que cambie de color */
+main a:hover {
+  color: var(--rosa);
+  border-bottom-color: var(--cafe);
+}
+
+/* la imagen del banner*/
+.portada {
+  display: flex;
+  align-items: center;
+  min-height: 480px;
+  padding: 54px;
+  background-image: url("../img/imgbanner.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.portada-texto {
+  max-width: 920px;
+}
+
+.portada-titulo {
+  font-size: 160px;
+}
+
+.portada-subtitulo {
+  font-size: 22px;
+}
+
+/* la presentacion */
+.presentacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 90px;
+  padding: 32px;
+}
+
+.presentacion-texto {
+  flex: 380px;
+}
+
+.presentacion-texto p {
+  margin-bottom: 16px;
+}
+
+.presentacion-foto {
+  width: 3000px;
+  height: 300px;
+  object-fit: cover;
+  object-position: left 20%;
+  border: 4px solid var(--cafe);
+  border-radius: 50px ;
+}
+
+/* Pantallas de 900 px o más: texto a la izquierda, foto a la derecha */
+@media (min-width: 900px) {
+  .presentacion {
+    flex-wrap: nowrap;
+  }
+
+  .presentacion-texto {
+    order: 1;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .presentacion-foto {
+    order: 2;
+    flex: 0 0 260px;
+    width: 260px;
+  }
+    .portada {
+    min-height: 300px;
+    padding: 40px 20px;
+  }
+
+  .portada-texto {
+    font-size: 64px;
+    line-height: 1;
+    overflow-wrap: break-word;
+  }
+
+  .portada-subtitulo {
+    font-size: 18px;
+  }
+}
+
+/* titulo de que hago*/
+
+.servicios-inicio {
+  max-width: 1100px;
+  margin: 0 auto 64px;
+  padding: 0 32px;
+}
+/* texto de abajo */
+.corazon{
+    box-sizing: border-box;
+    margin: 20px;
+    text-align: center;
+   }
+/* los cuadros textos */
+.servicios-titulo {
+  font-size: 50px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+/*cuadros margenes */
+.servicios-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+/*los cuadros  y la animacion para que se mueva*/
+.servicio-tarjeta {
+  flex:280px;
+  max-width: 440px;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 50px 32px;
+  border: 3px solid var(--cafe);
+  border-radius: 60px;
+  transition: transform 0.2s ease;
+}
+
+
+
+/* Pseudoclases estructurales: un color distinto por tarjeta */
+.servicio-tarjeta:nth-child(1) {
+  background: var(--amarillo);
+}
+
+.servicio-tarjeta:nth-child(2) {
+  background: var(--rosa);
+}
+
+.servicio-tarjeta:nth-child(3) {
+  background: var(--morado);
+}
+
+/* el hover para que las tarjetas se muevan cuando pasa el mause */
+.servicio-tarjeta:hover {
+  transform: translateY(-8px);
+}
+/*iconos de los cuadros rosa y morado*/
+.servicio-icono {
+  margin-top: 10px;
+  width: 220px;
+  margin-bottom: 60px;
+}
+
+/* icono de la camara */
+#icono-camara {
+  width: 900px;
+   margin-bottom: 7px;
+}
+/*los titulos de los cuadros*/
+.servicio-titulo {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+/* */
+.servicio-tarjeta p {
+  margin-bottom: 20px;
+}
+/*el margen del link ver proyectos */
+.servicio-enlace {
+  margin-top: auto;
+}
+
+/* CONTENEDOR de nosotros, catalogo y contacto  */
+.contenedor {
+  max-width: 2100px;
+  margin: 50px auto;
+  padding: 0 30px;
+}
+
+/* 9. SOBRE MÍ   */
+
+   /* cuadro del titulo de sobre mi*/
+.titulo-rosa {
+  margin-bottom: 32px;
+  padding: 24px 32px;
+  text-align: center;
+  background: var(--rosa);
+  border: 4px solid var(--cafe);
+  border-radius: 40px;
+}
+/* cuadro fondn de texto*/
+.hoja-amarilla {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 40px;
+  background: var(--amarillo);
+  border: 4px solid var(--cafe);
+  border-radius: 40px;
+}
+
+/* Columna izquierda: Sobre mí, Estudios y Servicios */
+.columna-izquierda {
+  flex: 3 1 480px;
+}
+
+.columna-izquierda section {
+  margin-bottom: 60px;
+}
+
+.columna-izquierda h2 {
+  font-size: 50px;
+  margin-bottom: 16px;
+}
+
+/* listas dentro de la columna y de la barra lateral */
+.columna-izquierda ul,
+.barra-habilidades ul {
+  margin-left: 30px;
+  margin-bottom: 5px;
+}
+
+/* Puntos de todas las listas */
+li::marker {
+  color: var(--rosa);
+}
+
+/* espacios entre caja servicios */
+.cajas-servicio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+/* las cajas */
+.caja-servicio {
+  flex: 1 1 160px;
+  padding: 24px 20px;
+  background: #FFFFFF;
+  border: 0px; 
+  border-radius: 40px 40px 24px 24px;
+}
+
+.caja-servicio:nth-child(2) {
+  background: var(--rosa);
+}
+
+.caja-servicio:nth-child(3) {
+  background: var(--morado);
+}
+/* texto dentro de servicio*/
+.caja-servicio h3 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+/* Tabla de herramientas margenes */
+.tabla-titulo {
+  font-size: 30px;
+  margin: 30px 0 22px;
+}
+/* border de la tabla*/
+.tabla-herramientas {
+  width: 100%;
+  border-collapse: var(--cafe);
+  background: #FFFFFF;
+}
+/*los border adentro de la tabla */
+.tabla-herramientas th,
+.tabla-herramientas td {
+  padding: 10px 12px;
+  border: 2px solid var(--cafe);
+  text-align: left;
+}
+/*el top de la tabla */
+.tabla-herramientas th {
+  background: var(--cafe);
+  color: var(--amarillo);
+}
+
+/* cuadro de la Barra lateral de Habilidades */
+.barra-habilidades {
+  flex: 1 1 260px;
+  padding: 32px 24px;
+  background: #FFFFFF;
+  border: 6px solid var(--rosa);
+  border-radius: 34px;
+}
+/* titulo habilidades */
+.barra-habilidades h2 {
+  font-size: 35px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+/* margenes del contenido y linea que divide */
+.habilidad {
+  padding: 20px 0;
+  border-bottom: 2px dashed var(--rosa);
+}
+
+/*este es el child para que no aparezca la liea despues de la ultima hablidad*/
+.habilidad:last-child {
+  border-bottom: none;
+}
+/*el tamaño de los iconos */
+.habilidad-icono {
+  width: 70px;
+  height: 70px;
+  object-fit: cover
+  margin-bottom 8px;
+}
+/* titulos de las habilidades */
+.barra-habilidades h3 {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+/*PROYECTOS*/
+
+/*  margenes entre titulos*/
+
+
+.portada-texto {
+  font-size: 900px;
+}
+
+.categoria-proyectos {
+  margin-bottom: 30px;
+}
+/* margen entre seccion y tamaño de la fuente*/
+.categoria-titulo {
+  text-transform: uppercase;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+/* margen entre los texto de arriba y los cuadros*/
+.categoria-descripcion {
+  margin-bottom: 24px;
+}
+
+/* Cuadrícula: las tarjetas cambian de columna según la pantalla */
+
+.cuadricula-proyectos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+/* lo cuadros rosas y el nuevo */
+.tarjeta-proyecto {
+  position: sticky;
+  flex: 280px;
+  padding: 20px;
+  background: var(--rosa);
+  color: #FFFFFF;
+  border: 3px #FFFFFF;
+  border-radius: 24px;
+  transition: transform 0.2s ease;
+}
+/* la etiqueta para que se mueva*/
+.tarjeta-proyecto:hover {
+  transform: translateY(-6px);
+}
+/*tamaños de las imagenes */
+.proyecto-imagen {
+  width: auto;
+  max-width: 100%;
+  max-height: 600px;
+  margin: 0 auto 16px;
+  border: 2px ;
+  border-radius: 16px;
+}
+/* titulos de los proyectos*/
+.proyecto-titulo {
+  font-size: 30px;
+  margin-bottom: 4px;
+  color: #FFFFFF;
+}
+/*texto de la aplicacion */
+.proyecto-herramienta {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.proyecto-audio {
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* la etiqueta "Nuevo" flota sobre la esquina de la tarjeta */
+.etiqueta-nuevo {
+  position: absolute;
+  top: -20px;
+  right: 25px;
+  padding: 4px 12px;
+  background: var(--morado);
+  color: var(--cafe);
+  font-size: 15px;
+  font-weight: 900;
+  border: 2px solid var(--cafe);
+  border-radius: 16px;
+}
+
+/* CONTACTO */
+/*cuadro rosa */
+.hoja-contacto {
+  padding: 40px;
+  background: var(--rosa);
+  color: var(--cafe);
+  border: 4px solid var(--cafe);
+  border-radius: 40px;
+}
+/* los margenes */
+.hoja-contacto h2 {
+  font: size 30px;
+  margin: 32px 0 12px;
+}
+
+/* Dos columnas (Flexbox) */
+/* la info*/
+.contacto-columnas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+/* la imagen*/
+.contacto-datos,
+.contacto-ubicacion {
+  flex: 1 1 320px;
+}
+
+.contacto-direccion {
+  font-style: unset;
+  margin-bottom: 16px;
+  font-weight: 800;
+}
+/* los punto de la lista de horarios */
+.hoja-contacto li::marker {
+  color: var(--cafe);
+}
+
+/* cuando pasas el cursor se pone de un comor*/
+.hoja-contacto a:hover {
+  color: var(--cafe);
+  border-bottom-color: var(--amarillo);
+}
+/* para que la lista de redes sociales no tengan puntos */
+.contacto-redes {
+  list-style: none;
+  margin-left: 0;
+}
+/* margenes entre las r4edes sociales*/
+.contacto-redes li {
+  margin-bottom: 12px;
+}
+/* los tamaños de los iconos*/
+.redes-icono {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+/**/
+.contacto-mapa {
+  width: 100%;
+  border: 4px solid var(--cafe);
+  border-radius: 24px;
+}
+
+/* el footer */
+
+/*el cuadro marron*/
+#pie-pagina {
+  padding: 40px 24px;
+  text-align: center;
+  background: var(--cafe);
+  color: var(--rosa);
+}
+/*la frase*/
+.pie-frase {
+  font-family: var(--titulos);
+  font-size: 32px;
+}
+/*color del copy*/
+.pie-copyright {
+  color: var(--rosa);
+}
+/* alineacion de las imagenes */
+.pie-redes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+/*tamaño de las imagenes */
+.pie-icono {
+  width: 44px;
+  height: 44px;
+  transition: transform 0.2s ease;
+}
+/*la continuacion de la animacion*/
+.pie-redes a:hover .pie-icono {
+  transform: scale(1.15) rotate(-6deg);
+}
+
+/* como se ve en el celular*/
+@media (max-width: 600px) {
+  #encabezado {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .portada {
+    padding: 48px 20px;
+  }
+
+  .portada-titulo {
+    font-size: 56px;
+  }
+
+  .presentacion,
+  .servicios-inicio {
+    padding: 0 20px;
+  }
+
+  .contenedor {
+    padding: 0 16px;
+  }
+
+  .hoja-amarilla,
+  .hoja-contacto {
+    padding: 24px;
+  }
+
+  h1 {
+    font-size: 48px;
+  }
+
+  .servicios-titulo,
+  .hoja-contacto h2 {
+    font-size: 34px;
+  }
+
+  .columna-izquierda h2,
+  .categoria-titulo {
+    font-size: 30px;
+  }
+
+  .barra-habilidades h2 {
+    font-size: 28px;
+  }
+
+  .servicio-titulo {
+    font-size: 26px;
+  }
+
+  .caja-servicio h3 {
+    font-size: 22px;
+  }
+
+  .barra-habilidades h3 {
+    font-size: 21px;
+  }
+
+  .proyecto-titulo {
+    font-size: 22px;
+  }
+
+  #pie-pagina .pie-frase {
+    font-size: 26px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+  }
+}
